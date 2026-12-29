@@ -1,7 +1,7 @@
 {
     "video-gif": {
         "url": "https://ezgif.com/video-to-gif",
-        "params": {"start": 0,"end":10,"size":"original","fps":10,"method":"ffmpeg"},
+        "params": {"start": 0,"end":10,"size_type":"width","size":800,"fps":10,"method":"ezgif-hybrid","quality":95,"loop":0},
         "req_params": [],
         "split": {
             "start": "<img src=\"",

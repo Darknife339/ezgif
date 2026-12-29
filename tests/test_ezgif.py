@@ -81,6 +81,55 @@ def test_convert_url_success(mock_requests):
     assert pairs["method"] == "im"
 
 
+def test_convert_video_gif_uses_current_encoder_defaults(mock_requests):
+    calls, responses = mock_requests
+    redir = "https://ezgif.com/video-to-gif/vid.html"
+    responses.extend(
+        [
+            FakeResponse(redir),
+            FakeResponse(
+                redir + "?ajax=true",
+                text='<img src="//ezgif.com/tmp/out.gif" width="10" height="10">',
+            ),
+        ]
+    )
+
+    result = ezgif.convert(type="video-gif", file=b"mp4", filename="clip.mp4")
+    assert result == "https://ezgif.com/tmp/out.gif"
+    pairs = dict(calls[1]["data"])
+    assert pairs["method"] == "ezgif-hybrid"
+    assert pairs["size_type"] == "width"
+    assert pairs["size"] == "800"
+    assert pairs["fps"] == "10"
+    assert pairs["quality"] == "95"
+    assert pairs["loop"] == "0"
+    assert "ffmpeg" not in pairs.values()
+
+
+def test_convert_video_gif_method_override(mock_requests):
+    calls, responses = mock_requests
+    redir = "https://ezgif.com/video-to-gif/vid.html"
+    responses.extend(
+        [
+            FakeResponse(redir),
+            FakeResponse(
+                redir + "?ajax=true",
+                text='<img src="//ezgif.com/tmp/out.gif" width="10" height="10">',
+            ),
+        ]
+    )
+    ezgif.convert(
+        type="video-gif",
+        file=b"mp4",
+        filename="clip.mp4",
+        method="bayer",
+        fps=15,
+    )
+    pairs = dict(calls[1]["data"])
+    assert pairs["method"] == "bayer"
+    assert pairs["fps"] == "15"
+
+
 def test_convert_file_success_and_kwargs(mock_requests):
     calls, responses = mock_requests
     redir = "https://ezgif.com/png-to-jpg/xyz.html"

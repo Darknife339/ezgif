@@ -102,6 +102,42 @@ png-webp, webp-gif, webp-jpg, webp-png, webp-mp4, video-avif,
 gif-avif, apng-avif, webp-avif, jpg-avif, avif-gif, avif-jpg, avif-png
 ```
 
+### Video to GIF (`video-gif`)
+
+```python
+from pathlib import Path
+
+import ezgif
+
+gif_url = ezgif.convert(
+    type="video-gif",
+    file=Path("video.mp4").read_bytes(),
+    filename="video.mp4",
+    start=0,
+    end=5,
+    fps=10,
+    size_type="width",
+    size=800,
+    method="ezgif-hybrid",
+    quality=95,
+    loop=0,
+)
+print(gif_url)
+```
+
+Available video-to-GIF encoder methods:
+
+| Method | Description |
+| --- | --- |
+| `ezgif-hybrid` | Default hybrid encoder |
+| `ezgif-hq` | High quality |
+| `ezgif-tuned` | Adjustable quality |
+| `ezgif-kmeans` | K-means |
+| `ezgif` | Wu Quantizer + Floyd-Steinberg |
+| `bayer` | Bayer dithering |
+| `none` | No dithering (fast) |
+| `sequence` | Output a sequence of GIF images instead of animating |
+
 ### Image overlay (`overlay`)
 
 ```python
