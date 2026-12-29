@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ezgif"
+version = "2.0.2"
+description = "An unofficial Python API for ezgif.com"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "ISC"
+license-files = ["LICENSE"]
+authors = [{ name = "Meiraba" }]
+keywords = ["ezgif", "gif", "apng", "webp", "avif", "image", "conversion"]
+dependencies = ["requests>=2.28"]
+
+[project.urls]
+Homepage = "https://github.com/Darknife339/ezgif"
+Repository = "https://github.com/Darknife339/ezgif"
+Issues = "https://github.com/Darknife339/ezgif/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["ezgif*"]
+
+[tool.setuptools.package-data]
+ezgif = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
