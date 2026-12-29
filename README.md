@@ -10,6 +10,14 @@ This package is a full Python port/rewrite of the JavaScript
 
 ## Installation
 
+Install from [PyPI](https://pypi.org/project/ezgif/):
+
+```bash
+pip install ezgif
+```
+
+Or install from source:
+
 ```bash
 pip install .
 ```
